@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Griglia Osservazione Gruppo Â· ModalitÃ  Team</title>
+<title>Griglia Osservazione Gruppo · Modalità Team</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root {
@@ -79,10 +79,7 @@ header h1 span { display: block; font-size: .875rem; font-weight: 500; color: va
 .el-num { font-size: .7rem; font-weight: 800; color: var(--text-muted); letter-spacing: .1em; min-width: 26px; }
 .el-icon { font-size: 1.1rem; min-width: 24px; text-align: center; }
 .el-title { font-weight: 700; font-size: .95rem; flex: 1; }
-.new-badge {
-  font-size: .62rem; font-weight: 800; background: var(--accent); color: white;
-  padding: .1rem .45rem; border-radius: 4px; text-transform: uppercase; letter-spacing: .05em;
-}
+
 .element-body { padding: .25rem 1.25rem 1rem; }
 .question { padding: .875rem 0; border-bottom: 1px solid var(--border); }
 .question:last-child { border-bottom: none; }
@@ -204,41 +201,39 @@ header h1 span { display: block; font-size: .875rem; font-weight: 500; color: va
 <body>
 
 <header>
-  <h1>Griglia di Osservazione del Gruppo<span>6 elementi Â· ModalitÃ  individuale e di gruppo</span></h1>
+  <h1>Griglia di Osservazione del Gruppo<span>6 elementi · Modalità individuale e di gruppo</span></h1>
 </header>
 
 <div class="container">
 
-  <!-- âââââââââââââââââââââââââââ HOME âââââââââââââââââââââââââââ -->
+  <!-- ═══════════════════════════ HOME ═══════════════════════════ -->
   <div id="view-home" class="view active">
     <div class="card">
       <div style="margin-bottom:.75rem">
         <h2 style="font-size:1.05rem;font-weight:800">Come vuoi procedere?</h2>
-        <p style="font-size:.85rem;color:var(--text-muted);margin-top:.2rem">Puoi osservare il gruppo da solo oppure raccogliere le letture di piÃ¹ persone.</p>
+        <p style="font-size:.85rem;color:var(--text-muted);margin-top:.2rem">Puoi osservare il gruppo da solo oppure raccogliere le letture di più persone.</p>
       </div>
       <div class="mode-grid">
         <button class="mode-btn" onclick="startIndividual()">
-          <span class="icon">ð</span>
+          <span class="icon">📝</span>
           <span class="title">Compilazione individuale</span>
           <span class="desc">Osservo e analizzo il gruppo, ottengo un codice da condividere</span>
         </button>
         <button class="mode-btn" onclick="showView('view-group-collect')">
-          <span class="icon">ð¥</span>
+          <span class="icon"></span>
           <span class="title">Analisi di gruppo</span>
           <span class="desc">Raccolgo i codici dei partecipanti e genero la riflessione collettiva</span>
         </button>
       </div>
     </div>
     <div class="intro-note">
-      <strong>Nuovo in questa versione:</strong> elemento <strong>06 â La Memoria</strong>
-      <span class="new-badge">nuovo</span> e la <strong>modalitÃ  gruppo</strong>.
       Ogni membro compila separatamente e riceve un codice. Il facilitatore raccoglie i codici
       e ottiene un'analisi collettiva con grafico radar, tabella di confronto, mappa delle divergenze
       e riflessione narrativa condivisa.
     </div>
   </div>
 
-  <!-- âââââââââââââââââââââââââââ FORM INDIVIDUALE âââââââââââââââââââââââââââ -->
+  <!-- ═══════════════════════════ FORM INDIVIDUALE ═══════════════════════════ -->
   <div id="view-individual" class="view">
     <div class="card">
       <h2 style="font-size:.95rem;font-weight:800;margin-bottom:.75rem">Contesto dell'osservazione</h2>
@@ -259,15 +254,15 @@ header h1 span { display: block; font-size: .875rem; font-weight: 500; color: va
     </div>
     <div id="elements-container"></div>
     <div class="btn-actions">
-      <button class="btn btn-primary" onclick="submitIndividual()">â¦ Analizza e genera codice</button>
-      <button class="btn btn-outline" onclick="saveDraft()">ð¾ Salva bozza</button>
-      <button class="btn btn-danger" onclick="clearForm()">ð Cancella</button>
-      <button class="btn btn-outline" onclick="showView('view-home')">â Home</button>
+      <button class="btn btn-primary" onclick="submitIndividual()">✦ Analizza e genera codice</button>
+      <button class="btn btn-outline" onclick="saveDraft()">💾 Salva bozza</button>
+      <button class="btn btn-danger" onclick="clearForm()">🗑 Cancella</button>
+      <button class="btn btn-outline" onclick="showView('view-home')">← Home</button>
     </div>
-    <p id="val-msg" class="err-msg">â  Compila tutti i punteggi prima di continuare.</p>
+    <p id="val-msg" class="err-msg">⚠ Compila tutti i punteggi prima di continuare.</p>
   </div>
 
-  <!-- âââââââââââââââââââââââââââ RISULTATI INDIVIDUALI âââââââââââââââââââââââââââ -->
+  <!-- ═══════════════════════════ RISULTATI INDIVIDUALI ═══════════════════════════ -->
   <div id="view-results-individual" class="view">
     <div class="results-section">
       <h3>Profilo individuale</h3>
@@ -289,18 +284,18 @@ header h1 span { display: block; font-size: .875rem; font-weight: 500; color: va
         <div id="participant-code" class="code-display"></div>
       </div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-        <button class="btn btn-outline" onclick="copyCode()">ð Copia codice</button>
-        <button class="btn btn-outline" onclick="downloadCode()">â¬ Scarica .txt</button>
+        <button class="btn btn-outline" onclick="copyCode()">📋 Copia codice</button>
+        <button class="btn btn-outline" onclick="downloadCode()">⬇ Scarica .txt</button>
       </div>
     </div>
     <div class="btn-actions">
-      <button class="btn btn-primary" onclick="showView('view-group-collect')">ð¥ Vai all'analisi di gruppo</button>
-      <button class="btn btn-outline" onclick="showView('view-individual')">â Modifica risposte</button>
-      <button class="btn btn-outline" onclick="showView('view-home')">ð  Home</button>
+      <button class="btn btn-primary" onclick="showView('view-group-collect')"> Vai all'analisi di gruppo</button>
+      <button class="btn btn-outline" onclick="showView('view-individual')">← Modifica risposte</button>
+      <button class="btn btn-outline" onclick="showView('view-home')">🏠 Home</button>
     </div>
   </div>
 
-  <!-- âââââââââââââââââââââââââââ RACCOLTA CODICI âââââââââââââââââââââââââââ -->
+  <!-- ═══════════════════════════ RACCOLTA CODICI ═══════════════════════════ -->
   <div id="view-group-collect" class="view">
     <div class="card">
       <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:.75rem">Analisi di gruppo</h2>
@@ -309,24 +304,24 @@ header h1 span { display: block; font-size: .875rem; font-weight: 500; color: va
         <ol class="step-list">
           <li>Ogni membro apre questa pagina e compila la griglia individualmente</li>
           <li>Al termine riceve un <strong>codice partecipante</strong></li>
-          <li>Manda il codice al facilitatore (WhatsApp, emailâ¦)</li>
+          <li>Manda il codice al facilitatore (WhatsApp, email…)</li>
           <li>Il facilitatore incolla tutti i codici qui sotto e genera l'analisi</li>
         </ol>
       </div>
       <label style="font-size:.78rem;font-weight:700;color:var(--text-muted);display:block;text-transform:uppercase;letter-spacing:.05em">
         Codici partecipanti <span style="font-weight:400;text-transform:none">(uno per riga)</span>
       </label>
-      <textarea class="code-area" id="group-codes" placeholder="Incolla qui i codici, uno per rigaâ¦"></textarea>
+      <textarea class="code-area" id="group-codes" placeholder="Incolla qui i codici, uno per riga…"></textarea>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-        <button class="btn btn-primary" onclick="analyzeGroup()">â¦ Genera analisi di gruppo</button>
-        <button class="btn btn-outline" onclick="startIndividual()">ð Compila la mia griglia</button>
-        <button class="btn btn-outline" onclick="showView('view-home')">â Home</button>
+        <button class="btn btn-primary" onclick="analyzeGroup()">✦ Genera analisi di gruppo</button>
+        <button class="btn btn-outline" onclick="startIndividual()">📝 Compila la mia griglia</button>
+        <button class="btn btn-outline" onclick="showView('view-home')">← Home</button>
       </div>
       <p id="group-error" class="err-msg"></p>
     </div>
   </div>
 
-  <!-- âââââââââââââââââââââââââââ RISULTATI DI GRUPPO âââââââââââââââââââââââââââ -->
+  <!-- ═══════════════════════════ RISULTATI DI GRUPPO ═══════════════════════════ -->
   <div id="view-results-group" class="view">
     <div class="results-section">
       <h3>Radar di gruppo</h3>
@@ -346,9 +341,9 @@ header h1 span { display: block; font-size: .875rem; font-weight: 500; color: va
       <div id="group-narrative" class="narrative-text"></div>
     </div>
     <div class="btn-actions">
-      <button class="btn btn-outline" onclick="copyGroupNarrative()">ð Copia riflessione</button>
-      <button class="btn btn-outline" onclick="showView('view-group-collect')">â Modifica partecipanti</button>
-      <button class="btn btn-outline" onclick="showView('view-home')">ð  Home</button>
+      <button class="btn btn-outline" onclick="copyGroupNarrative()">📋 Copia riflessione</button>
+      <button class="btn btn-outline" onclick="showView('view-group-collect')">← Modifica partecipanti</button>
+      <button class="btn btn-outline" onclick="showView('view-home')">🏠 Home</button>
     </div>
   </div>
 
@@ -357,68 +352,68 @@ header h1 span { display: block; font-size: .875rem; font-weight: 500; color: va
 <div id="toast" class="toast"></div>
 
 <script>
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // DATI: 6 ELEMENTI
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 const ELEMENTS = [
   {
-    id: 'identita', num: '01', icon: 'â¦', color: '#7c3aed',
-    title: 'IdentitÃ ',
+    id: 'identita', num: '01', icon: '01', color: '#7c3aed',
+    title: 'Identità',
     questions: [
       'I membri esprimono un chiaro senso di appartenenza al gruppo.',
       'I valori e la missione dell\'associazione vengono esplicitamente richiamati.',
-      'Il gruppo riconosce la propria utilitÃ  e il contributo al contesto piÃ¹ ampio.',
-      'Ã presente un linguaggio comune e coerente con l\'identitÃ  associativa.',
+      'Il gruppo riconosce la propria utilità e il contributo al contesto più ampio.',
+      'È presente un linguaggio comune e coerente con l\'identità associativa.',
       'I membri si percepiscono parte di una storia e di un percorso condiviso.'
     ]
   },
   {
-    id: 'organizzazione', num: '02', icon: 'â¬¡', color: '#2563eb',
+    id: 'organizzazione', num: '02', icon: '02', color: '#2563eb',
     title: 'Organizzazione',
     questions: [
-      'I ruoli e le responsabilitÃ  sono chiari e condivisi.',
-      'Le attivitÃ  sono pianificate e monitorate in modo ordinato.',
+      'I ruoli e le responsabilità sono chiari e condivisi.',
+      'Le attività sono pianificate e monitorate in modo ordinato.',
       'Le decisioni operative vengono prese in modo trasparente.',
-      'Il gruppo gestisce in autonomia le prioritÃ  senza bisogno di continua supervisione.',
+      'Il gruppo gestisce in autonomia le priorità senza bisogno di continua supervisione.',
       'I membri rispettano tempi, ruoli e impegni concordati.'
     ]
   },
   {
-    id: 'comunicazione', num: '03', icon: 'â', color: '#0891b2',
+    id: 'comunicazione', num: '03', icon: '03', color: '#0891b2',
     title: 'Comunicazione',
     questions: [
       'Le informazioni circolano in modo chiaro e accessibile a tutti.',
       'I membri si ascoltano con attenzione e mostrano interesse reciproco.',
-      'Il feedback Ã¨ praticato con rispetto e regolaritÃ .',
+      'Il feedback è praticato con rispetto e regolarità.',
       'I conflitti cognitivi vengono gestiti come occasioni di apprendimento.',
-      'Il linguaggio del gruppo Ã¨ inclusivo e orientato alla collaborazione.'
+      'Il linguaggio del gruppo è inclusivo e orientato alla collaborazione.'
     ]
   },
   {
-    id: 'atteggiamento', num: '04', icon: 'â§', color: '#d97706',
+    id: 'atteggiamento', num: '04', icon: '04', color: '#d97706',
     title: 'Atteggiamento propositivo e cultura dell\'errore',
     questions: [
       'I membri propongono idee e soluzioni senza timore di giudizio.',
-      'L\'errore Ã¨ trattato come opportunitÃ  di apprendimento.',
-      'Il gruppo mostra curiositÃ  e apertura verso il cambiamento.',
+      'L\'errore è trattato come opportunità di apprendimento.',
+      'Il gruppo mostra curiosità e apertura verso il cambiamento.',
       'Le persone si offrono volontariamente per nuovi compiti o sfide.',
-      'Ã presente un atteggiamento di fiducia reciproca nel provare e sperimentare.'
+      'È presente un atteggiamento di fiducia reciproca nel provare e sperimentare.'
     ]
   },
   {
-    id: 'clima', num: '05', icon: 'â', color: '#059669',
+    id: 'clima', num: '05', icon: '05', color: '#059669',
     title: 'Clima',
     questions: [
       'Nel gruppo si respira fiducia e rispetto reciproco.',
-      'I membri si supportano nei momenti di difficoltÃ .',
+      'I membri si supportano nei momenti di difficoltà.',
       'Le divergenze vengono affrontate in modo costruttivo.',
       'Le persone si sentono libere di esprimere emozioni e punti di vista.',
       'Il gruppo mostra energia positiva e motivazione condivisa.'
     ]
   },
   {
-    id: 'memoria', num: '06', icon: 'â', color: '#db2777', isNew: true,
+    id: 'memoria', num: '06', icon: '06', color: '#db2777',
     title: 'La Memoria',
     questions: [
       'Il gruppo documenta le proprie decisioni, esperienze e pratiche significative.',
@@ -432,9 +427,9 @@ const ELEMENTS = [
 
 const RATING_LABELS = ['Mai', 'Raramente', 'Occas.', 'Freq.', 'Mol.freq.', 'Sempre'];
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ══════════════════════════════════════════════════════════════
 // NAVIGAZIONE VISTE
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function showView(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -442,9 +437,9 @@ function showView(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // RENDER FORM
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function renderElements() {
   const c = document.getElementById('elements-container');
@@ -463,13 +458,13 @@ function renderElements() {
             </label>`).join('')}
         </div>
         <textarea class="note-input" rows="1" maxlength="280"
-          name="${el.id}_n${qi}" placeholder="Note facoltativeâ¦"></textarea>
+          name="${el.id}_n${qi}" placeholder="Note facoltative…"></textarea>
       </div>`).join('');
     sec.innerHTML = `
       <div class="element-header" style="border-left:3px solid ${el.color}">
         <span class="el-num">${el.num}</span>
         <span class="el-icon" style="color:${el.color}">${el.icon}</span>
-        <span class="el-title">${el.title}${el.isNew ? ' <span class="new-badge">nuovo</span>' : ''}</span>
+        <span class="el-title">${el.title}</span>
       </div>
       <div class="element-body">${qs}</div>`;
     c.appendChild(sec);
@@ -482,9 +477,9 @@ function startIndividual() {
   showView('view-individual');
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // RACCOLTA DATI FORM
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function collectFormData() {
   const data = {
@@ -518,9 +513,9 @@ function elAvg(scores) {
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // SUBMIT INDIVIDUALE
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function submitIndividual() {
   const data = collectFormData();
@@ -533,9 +528,9 @@ function submitIndividual() {
   showView('view-results-individual');
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // RISULTATI INDIVIDUALI
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function renderIndividualResults(data) {
   const avgs = ELEMENTS.map(el => elAvg(data.scores[el.id]));
@@ -546,7 +541,7 @@ function renderIndividualResults(data) {
   window._ci = new Chart(ctx, {
     type: 'radar',
     data: {
-      labels: ELEMENTS.map(e => e.title.length > 16 ? e.title.substring(0,16)+'â¦' : e.title),
+      labels: ELEMENTS.map(e => e.title.length > 16 ? e.title.substring(0,16)+'…' : e.title),
       datasets: [{
         label: data.meta.participantName,
         data: avgs,
@@ -583,41 +578,41 @@ function buildIndividualNarrative(data, avgs) {
   const name = data.meta.participantName !== 'Partecipante' ? data.meta.participantName : 'L\'osservatore';
 
   let t = '';
-  if (overall >= 5) t = `Il quadro osservato da ${name} Ã¨ molto positivo (media ${overall.toFixed(1)}/6): il gruppo mostra un profilo maturo e coeso.\n`;
+  if (overall >= 5) t = `Il quadro osservato da ${name} è molto positivo (media ${overall.toFixed(1)}/6): il gruppo mostra un profilo maturo e coeso.\n`;
   else if (overall >= 4) t = `L'osservazione di ${name} restituisce un profilo solido (media ${overall.toFixed(1)}/6), con dimensioni ben consolidate e spazio di crescita.\n`;
-  else if (overall >= 3) t = `Secondo ${name}, il gruppo Ã¨ in una fase di sviluppo (media ${overall.toFixed(1)}/6): alcune dimensioni sono giÃ  presenti, altre richiedono investimento.\n`;
+  else if (overall >= 3) t = `Secondo ${name}, il gruppo è in una fase di sviluppo (media ${overall.toFixed(1)}/6): alcune dimensioni sono già presenti, altre richiedono investimento.\n`;
   else t = `L'osservazione di ${name} segnala margini di miglioramento significativi (media ${overall.toFixed(1)}/6). Vale la pena lavorare sulle basi della collaborazione.\n`;
 
   t += '\nPUNTI DI FORZA\n';
   sorted.slice(0, 2).forEach(el => {
-    const label = el.avg >= 4.5 ? 'dimensione ben consolidata' : el.avg >= 3.5 ? 'dimensione presente con continuitÃ ' : 'la piÃ¹ sviluppata tra le osservate';
-    t += `â¸ ${el.title} (${el.avg.toFixed(1)}): ${label}.\n`;
+    const label = el.avg >= 4.5 ? 'dimensione ben consolidata' : el.avg >= 3.5 ? 'dimensione presente con continuit� ' : 'la più sviluppata tra le osservate';
+    t += `▸ ${el.title} (${el.avg.toFixed(1)}): ${label}.\n`;
   });
 
   t += '\nAREE DI SVILUPPO\n';
   sorted.slice(-2).reverse().forEach(el => {
     const label = el.avg < 2.5 ? 'richiede attenzione prioritaria' : el.avg < 3.5 ? 'in fase di costruzione, richiede investimento' : 'adeguata con spazio di miglioramento';
-    t += `â¸ ${el.title} (${el.avg.toFixed(1)}): ${label}.\n`;
+    t += `▸ ${el.title} (${el.avg.toFixed(1)}): ${label}.\n`;
   });
 
   // Nota Memoria
   const mi = ELEMENTS.findIndex(e => e.id === 'memoria');
   const mAvg = avgs[mi];
   t += '\nNOTA SULLA MEMORIA\n';
-  if (mAvg < 3) t += `â¸ La Memoria del gruppo risulta ancora fragile (${mAvg.toFixed(1)}). Sarebbe utile introdurre strumenti semplici di documentazione e trasmissione delle pratiche.`;
-  else if (mAvg < 4.5) t += `â¸ La Memoria Ã¨ presente ma non ancora sistematica (${mAvg.toFixed(1)}). Vale la pena strutturare spazi espliciti per custodire e condividere il patrimonio collettivo.`;
-  else t += `â¸ Il gruppo dimostra una buona capacitÃ  di memoria collettiva (${mAvg.toFixed(1)}): questa risorsa alimenta identitÃ  e continuitÃ  e va valorizzata.`;
+  if (mAvg < 3) t += `▸ La Memoria del gruppo risulta ancora fragile (${mAvg.toFixed(1)}). Sarebbe utile introdurre strumenti semplici di documentazione e trasmissione delle pratiche.`;
+  else if (mAvg < 4.5) t += `▸ La Memoria è presente ma non ancora sistematica (${mAvg.toFixed(1)}). Vale la pena strutturare spazi espliciti per custodire e condividere il patrimonio collettivo.`;
+  else t += `▸ Il gruppo dimostra una buona capacità di memoria collettiva (${mAvg.toFixed(1)}): questa risorsa alimenta identità e continuità e va valorizzata.`;
 
   return t;
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // BOZZA
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function saveDraft() {
   localStorage.setItem('griglia_draft_v2', JSON.stringify(collectFormData()));
-  showToast('Bozza salvata â');
+  showToast('Bozza salvata ✓');
 }
 
 function loadDraft() {
@@ -649,13 +644,13 @@ function clearForm() {
   showToast('Form cancellato');
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // CODICE
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function copyCode() {
   navigator.clipboard.writeText(document.getElementById('participant-code').textContent)
-    .then(() => showToast('Codice copiato â'));
+    .then(() => showToast('Codice copiato ✓'));
 }
 
 function downloadCode() {
@@ -666,9 +661,9 @@ function downloadCode() {
   a.click();
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // ANALISI DI GRUPPO
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function analyzeGroup() {
   const raw = document.getElementById('group-codes').value.trim();
@@ -703,9 +698,9 @@ function renderGroupResults(participants) {
 
   // Chips partecipanti
   document.getElementById('participants-list').innerHTML =
-    participants.map(p => `<span class="chip">ð¤ ${p.meta.participantName || p.meta.role || 'Partecipante'}</span>`).join('');
+    participants.map(p => `<span class="chip">👤 ${p.meta.participantName || p.meta.role || 'Partecipante'}</span>`).join('');
 
-  // Calcolo medie per elemento Ã partecipante
+  // Calcolo medie per elemento × partecipante
   const elAvgs = ELEMENTS.map(el => participants.map(p => elAvg(p.scores[el.id] || [])));
   const groupAvgs = elAvgs.map(a => a.reduce((s, v) => s + v, 0) / a.length);
   const sds = elAvgs.map(a => stdDev(a));
@@ -737,7 +732,7 @@ function renderGroupResults(participants) {
   window._cg = new Chart(ctx, {
     type: 'radar',
     data: {
-      labels: ELEMENTS.map(e => e.title.length > 13 ? e.title.substring(0,13)+'â¦' : e.title),
+      labels: ELEMENTS.map(e => e.title.length > 13 ? e.title.substring(0,13)+'…' : e.title),
       datasets
     },
     options: {
@@ -751,7 +746,7 @@ function renderGroupResults(participants) {
   document.getElementById('group-scores').innerHTML = ELEMENTS.map((el, i) => {
     const avg = groupAvgs[i], sd = sds[i];
     const dc = sd < 0.6 ? 'div-low' : sd < 1.2 ? 'div-med' : 'div-high';
-    const dl = sd < 0.6 ? 'â consenso' : sd < 1.2 ? 'â lieve varianza' : 'â alta varianza';
+    const dl = sd < 0.6 ? '● consenso' : sd < 1.2 ? '◐ lieve varianza' : '○ alta varianza';
     return `
       <div class="score-row">
         <span class="score-icon" style="color:${el.color}">${el.icon}</span>
@@ -780,9 +775,9 @@ function renderGroupResults(participants) {
   document.getElementById('group-narrative').textContent = buildGroupNarrative(participants, groupAvgs, sds);
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 // STATISTICA
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
 
 function stdDev(arr) {
   if (arr.length < 2) return 0;
@@ -790,9 +785,9 @@ function stdDev(arr) {
   return Math.sqrt(arr.reduce((s, v) => s + Math.pow(v - m, 2), 0) / arr.length);
 }
 
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
-// NARRATIVA DI GRUPPA
-// âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+// ═══════════════════════════════════════════════════════════════
+// NARRATIVA DI GRUPPO
+// ═══════════════════════════════════════════════════════════════
 
 function buildGroupNarrative(participants, groupAvgs, sds) {
   const n = participants.length;
@@ -802,23 +797,23 @@ function buildGroupNarrative(participants, groupAvgs, sds) {
   const highConsensus = sorted.filter(e => e.sd < 0.6);
   const highVariance = sorted.filter(e => e.sd >= 1.2);
 
-  let t = `ANALISI COLLETTIVA â ${n} partecipante${n !== 1 ? 'i' : ''}\n${names}\n\n`;
+  let t = `ANALISI COLLETTIVA — ${n} partecipante${n !== 1 ? 'i' : ''}\n${names}\n\n`;
 
   if (overall >= 5) t += `Il gruppo presenta un profilo collettivo molto solido (media ${overall.toFixed(1)}/6). Le osservazioni convergono su un quadro maturo e funzionale.\n`;
   else if (overall >= 4) t += `Il gruppo dimostra un buon livello di funzionamento collettivo (media ${overall.toFixed(1)}/6), con dimensioni consolidate e margini di crescita identificabili.\n`;
-  else if (overall >= 3) t += `Il gruppo Ã¨ in una fase di costruzione (media ${overall.toFixed(1)}/6): alcune dimensioni sono giÃ  presenti, altre richiedono attenzione e investimento condiviso.\n`;
-  else t += `Il gruppo si trova in una fase iniziale del suo sviluppo (media ${overall.toFixed(1)}/6). Ã importante lavorare sulle basi della collaborazione e della coesione.\n`;
+  else if (overall >= 3) t = `Il gruppo è in una fase di costruzione (media ${overall.toFixed(1)}/6): alcune dimensioni sono gi à presenti, altre richiedono attenzione e investimento condiviso.\n`;
+  else t += `Il gruppo si trova in una fase iniziale del suo sviluppo (media ${overall.toFixed(1)}/6). È importante lavorare sulle basi della collaborazione e della coesione.\n`;
 
   t += '\nPUNTI DI FORZA CONDIVISI\n';
   sorted.slice(0, 2).forEach(el => {
     const nota = el.sd < 0.6 ? 'tutti i partecipanti concordano su questa forza' : 'percepita positivamente, con qualche variazione di prospettiva';
-    t += `â¸ ${el.title} (${el.avg.toFixed(1)}) â ${nota}.\n`;
+    t += `▸ ${el.title} (${el.avg.toFixed(1)}) — ${nota}.\n`;
   });
 
   t += '\nAREE DI SVILUPPO\n';
   sorted.slice(-2).reverse().forEach(el => {
     const nota = el.sd < 0.6 ? 'visione condivisa: questa dimensione richiede attenzione' : 'le percezioni divergono: utile esplorare le diverse esperienze del gruppo';
-    t += `â¸ ${el.title} (${el.avg.toFixed(1)}) â ${nota}.\n`;
+    t += `▸ ${el.title} (${el.avg.toFixed(1)}) — ${nota}.\n`;
   });
 
   if (highConsensus.length) {
@@ -836,14 +831,14 @@ function buildGroupNarrative(participants, groupAvgs, sds) {
   const mSd = sds[mi];
   t += '\nNOTA SULLA MEMORIA\n';
   if (mAvg < 3) {
-    t += `â¸ La Memoria emerge come area fragile nel gruppo (${mAvg.toFixed(1)}). Sarebbe utile introdurre strumenti semplici: un archivio condiviso, un rituale di passaggio delle conoscenze,momenti periodici di riflessione sulla storia comune.`;
+    t += `▸ La Memoria emerge come area fragile nel gruppo (${mAvg.toFixed(1)}). Sarebbe utile introdurre strumenti semplici: un archivio condiviso, un rituale di passaggio delle conoscenze, momenti periodici di riflessione sulla storia comune.`;
   } else if (mAvg < 4.5) {
-    t += `â¸ La Memoria Ã¨ presente ma non ancora sistematica (${mAvg.toFixed(1)}). Vale la pena strutturare spazi espliciti per custodire e trasmettere il patrimonio collettivo.`;
+    t += `▸ La Memoria è presente ma non ancora sistematica (${mAvg.toFixed(1)}). Vale la pena strutturare spazi espliciti per custodire e trasmettere il patrimonio collettivo.`;
   } else {
-    t += `â¸ Il gruppo dimostra una buona capacitÃ  di memoria collettiva (${mAvg.toFixed(1)}): questa risorsa alimenta l'mdentitÃ  e la continuitÃ  del gruppo e va valorizzata e coltivata.`;
+    t += `▸ Il gruppo dimostra una buona capacità di memoria collettiva (${mAvg.toFixed(1)}): questa risorsa alimenta l'identità e la continuità del gruppo e va valorizzata e coltivata.`;
   }
   if (mSd >= 1.0) {
-    t += ` Attenzione: le percezioni sulla Memoria divergono significativamente â potrebbe valere la pena esplorare chi nel gruppo ha accesso ai materiali e alla storia condivisa e chi invece si sente escluso da questa dimensione.`;
+    t += ` Attenzione: le percezioni sulla Memoria divergono significativamente — potrebbe valere la pena esplorare chi nel gruppo ha accesso ai materiali e alla storia condivisa e chi invece si sente escluso da questa dimensione.`;
   }
 
   return t;
@@ -851,3 +846,20 @@ function buildGroupNarrative(participants, groupAvgs, sds) {
 
 function copyGroupNarrative() {
   navigator.clipboard.writeText(document.getElementById('group-narrative').textContent)
+    .then(() => showToast('Riflessione copiata ✓'));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════════
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+</script>
+</body>
+</html>
